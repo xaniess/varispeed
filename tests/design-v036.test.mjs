@@ -12,7 +12,7 @@ test('interactive empty state shares the native Add Tracks file picker', () => {
   assert.match(app, /void chooseFiles\(\)/);
 });
 test('playback and volume control icons are SVG and reflect their actual state', () => {
-  const html = read('index.html'), app = read('src/app.js'), css = read('src/v036.css');
+  const html = read('index.html'), app = read('src/app.js'), css = read('src/styles.css');
   for (const x of ['play-pause','play-icon','play-label','restart','volume-toggle','volume']) assert.match(html, new RegExp(`id="${x}"`));
   assert.match(html, /class="control-glyph icon-play"/);
   assert.match(html, /class="control-glyph icon-pause"/);
@@ -28,9 +28,9 @@ test('playback and volume control icons are SVG and reflect their actual state',
   assert.match(css, /data-playing="true"/);
 });
 test('no horizontal rubber band and no section numbers', () => {
-  const html = read('index.html'), css = read('src/v036.css');
+  const html = read('index.html'), css = read('src/styles.css');
   assert.doesNotMatch(html, /0[123]\s*<span class="slash">/);
-  for (const heading of ['COLLECTION','LISTENING ROOM','OUTPUT']) assert.match(html, new RegExp(`<span>${heading}</span>`));
+  for (const heading of ['Collection','Compare','Export']) assert.match(html, new RegExp(`<h2>${heading}</h2>`));
   assert.match(css, /overscroll-behavior-x:\s*none/);
   assert.match(css, /overflow-x:\s*clip/);
 });
@@ -40,3 +40,4 @@ test('Rust waveform analysis compiles numeric weights with leading zeros', () =>
   assert.match(rust, /smoothed\[i\] = frames\[i - 1\] \* 0\.2 \+ frames\[i\] \* 0\.6 \+ frames\[i \+ 1\] \* 0\.2;/);
   assert.doesNotMatch(rust, /\*\s+\.[0-9]/);
 });
+

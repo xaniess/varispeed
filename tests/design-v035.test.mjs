@@ -15,8 +15,10 @@ test('waveform UI uses a single duration axis, details, and magnified endings', 
  assert.match(r,/async fn waveform_envelope/);
 });
 test('hero spacing and updater visual integration', () => {
- const css=read('src/v035.css'), up=read('src/updater.js');
- assert.match(css,/padding-top: 24px/);
- assert.match(css,/\.update-control \{ top: 24px; right: 26px;/);
+ const css=read('src/styles.css'), up=read('src/updater.js');
+ assert.match(css,/\.hero\s*\{[^}]*min-height: 108px/);
+ assert.match(read('index.html'), /class="header-tools"[\s\S]*id="update-slot"/);
+ assert.match(css,/\.update-control\s*\{ position: relative;/);
  assert.match(up,/update-glyph/);
 });
+

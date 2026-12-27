@@ -4,7 +4,7 @@ import { check } from '@tauri-apps/plugin-updater';
 // Updates are available in signed release installers. No audio or filenames
 // are transmitted. The updater contacts only the public GitHub Releases endpoint.
 const UPDATE_URL = 'https://github.com/xaniess/varispeed/releases';
-const nav = document.querySelector('.hero');
+const nav = document.getElementById('update-slot');
 
 if (nav) {
   const section = document.createElement('section');
@@ -148,3 +148,4 @@ if (nav) {
   // A single lightweight request at startup; installation always requires a click.
   void checkForUpdate();
 }
+

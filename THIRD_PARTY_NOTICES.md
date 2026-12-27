@@ -6,6 +6,11 @@ At build time, `scripts/prepare-ffmpeg.ps1` downloads an FFmpeg Windows essentia
 
 Before distributing an installer publicly, inspect `ffmpeg -buildconf` and the downloaded archive's license documentation, include all required copyright notices, and satisfy any corresponding-source and offer requirements for the actual binary distributed. Upstream FFmpeg legal and source documentation is available at https://ffmpeg.org/legal.html and https://ffmpeg.org/download.html. Repackaging a GPL-enabled binary may trigger GPL compliance obligations.
 
-The GitHub build produces **unsigned pre-release** binaries. Windows SmartScreen may warn about unfamiliar applications; verify the project's code and downloaded files before executing.
+Ordinary GitHub Actions builds are unsigned developer binaries. Official releases authenticate updater payloads with Tauri signatures, but the Windows installers are not Authenticode signed. Windows SmartScreen may warn about unfamiliar applications; verify the project's code and downloaded files before executing.
 
 Other frontend, Rust and Tauri dependencies retain their respective original licenses.
+
+
+## Fonts
+
+EB Garamond, Space Grotesk and DM Mono are bundled locally via Fontsource (each version 5.3.1), under the SIL Open Font License 1.1. The copyright and license texts are distributed alongside the fonts in [public/licenses](public/licenses).
