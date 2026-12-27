@@ -1,47 +1,73 @@
-# varispeed
+<p align="center">
+  <img src="assets/varispeed-wordmark.webp" width="760" alt="varispeed.">
+</p>
 
-A small local-first audio tool by lūtera. Built with Tauri 2, Rust, Windows WebView2, and bundled FFmpeg.
+<h3 align="center">Find the difference in every cent.</h3>
 
-## Features
+<p align="center">Fine-tune pitch and speed, listen to two versions side by side, and export your tracks without opening a DAW.</p>
 
-- Exact-cent resampling that changes pitch, speed, and duration together.
-- Dual waveforms with independent timing readouts, synchronized relative seeking, A/B crossfade, and an optional headphone pan cue.
-- Reference mode for comparing another audio export and estimating its resampling pitch shift from aligned audio timing. The estimate shows a confidence indicator and declines to guess when the recordings do not match well. It is not a spectral pitch measurement and assumes pitch and speed remain coupled.
-- Batch imports, individually adjustable cents, editable output names, filename templates, safe naming, and FLAC/WAV/MP3/M4A export. Originals are left untouched.
-- A persistent collection and import rail, restrained lūtera styling, and signed in-app updates from GitHub Releases.
+<p align="center">
+  <a href="https://github.com/xaniess/varispeed/releases/latest"><strong>Download for Windows</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/xaniess/varispeed/releases">Release history</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/xaniess/varispeed/issues">Report an issue</a>
+</p>
 
-## Releases and installation
+<p align="center"><sub>Windows 10/11 · 64-bit · Local audio processing · No account · No subscription</sub></p>
 
-Official stable Windows installers live at [GitHub Releases](https://github.com/xaniess/varispeed/releases). Install an NSIS setup executable for signed in-app updates. The portable CI bundle is intended for development testing and is not automatically updated. Windows SmartScreen can still warn because Tauri updater signatures are different from Windows publisher certificates.
+<p align="center">
+  <img src="assets/varispeed-studio.webp" width="960" alt="varispeed smoked-glass studio with silver and amber waveforms, a track collection, and A/B listening controls">
+</p>
+<p align="center"><sub>Studio · v0.4.0 design preview · Simulated track data and browser material</sub></p>
 
-The application keeps audio files local. The signed updater requests only the public release feed and downloads an update only when you approve.
+## Listen with precision
 
-See [RELEASES.md](RELEASES.md) for how version tags trigger a signed release.
+| | |
+| :--- | :--- |
+| **Find your pitch** | Exact-cent resampling changes pitch, speed and duration together. Adjust tracks individually or apply a shift to the collection. |
+| **Hear the difference** | Compare A and B with a short crossfade, shared waveform timing, synchronized relative seeking and an optional left/right headphone pan cue. |
+| **Match a reference** | Compare an existing export and estimate its speed-coupled pitch shift from aligned timing, with clearly labeled confidence or duration-based fallback. |
+| **Make it yours** | Name individual files or use a batch template. Export to FLAC, WAV, MP3 or M4A without touching the originals. |
 
-## Development
+Your audio stays on your device. The updater contacts only the public release feed.
 
-Use Node.js LTS, Rust with the Windows MSVC toolchain, and Microsoft C++ Build Tools to compile locally. Alternatively, commit code to a branch and let GitHub Actions compile the Windows installer.
+## Get started
+
+1. [Download the latest installer](https://github.com/xaniess/varispeed/releases/latest) and open the NSIS setup executable.
+2. Add audio files, or drop them onto the collection. Choose a track and enter a pitch shift in cents.
+3. Use A/B to compare the original and processed audio. For an existing export, choose Reference and attach the matching file.
+4. Set the format and destination, then select **Export collection**.
+
+Already installed an official release? Open **Updates** to check for signed updates.
+
+> Windows SmartScreen may flag unfamiliar installers because Varispeed does not have a Windows Authenticode certificate. Only use this repository's official releases. Tauri updater signatures separately authenticate app updates.
+
+## A few things to know
+
+Varispeed couples pitch and speed, like changing the playback rate of a record. Reference mode estimates the shift between two versions of the same recording; it is not a key detector or an independent pitch measurement. If aligned audio timing is inconclusive, a labeled duration-based estimate can be affected by silence or encoding padding.
+
+The v0.4.0 design preview shares the smoked-glass material and type system of [xmvolta](https://github.com/xaniess/xmvolta). Native Acrylic appearance depends on Windows and its transparency settings. Preview images show simulated data, not a native Windows capture. Check Releases for the latest published installer.
+
+<details>
+<summary>For developers</summary>
+
+Install Node.js LTS, the Rust Windows MSVC toolchain, and Microsoft C++ Build Tools. Prepare the FFmpeg and FFprobe sidecars before running Tauri.
 
 ```powershell
-npm install
+npm ci
 npm test
+npm run build
+./scripts/prepare-ffmpeg.ps1
 npm run tauri dev
 ```
 
-The Rust backend launches only the two bundled FFmpeg sidecars for local audio processing. The preview cache is cleared on application startup. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for FFmpeg licensing details.
+The Rust backend launches only the bundled FFmpeg sidecars; preview files are cached locally and cleared at startup.
 
-## Reference pitch estimation
+[Design](DESIGN_GUIDELINES.md) · [Shared guidelines](lutera_product_guidelines.md) · [Changelog](CHANGELOG.md) · [Release workflow](RELEASES.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-Reference mode decodes both files to 100 samples per second of log-RMS amplitude envelope using FFmpeg. The estimator searches candidate resampling speed factors and timing offsets, then refines the best matched alignment and reports the corresponding cents value. It does not rely on total file duration, which may include MP3 padding or extra WAV silence.
+Built with Tauri, Rust, Windows WebView2 and FFmpeg. Bundled fonts are distributed under their respective SIL Open Font Licenses.
 
-The estimate is appropriate for two versions of the same recording if pitch and speed changed together. It is not a full key detector, does not identify the pitch of unrelated tracks, and cannot independently identify effects that separate pitch from speed. Low-confidence matches show an unavailable message rather than a number.
+</details>
 
-Calibration against four privately provided FL Studio original/export pairs recovered +10.0 cents three times and -13.0 cents once. Those recordings are not included in this repository.
-
-## Product design
-
-Follow [lutera_product_guidelines.md](lutera_product_guidelines.md) for the shared design system, supplemented by [DESIGN_GUIDELINES.md](DESIGN_GUIDELINES.md) for this app. The shared guidelines also live in ChatGPT Library at `/lutera_product_guidelines.md`.
-
-## v0.3.6
-
-See [CHANGELOG.md](CHANGELOG.md) for the changes from v0.3.3.
+<p align="center"><sub>lūtera</sub></p>

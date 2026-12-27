@@ -1,6 +1,6 @@
 import { invoke, convertFileSrc } from '@tauri-apps/api/core';
 import { getCurrentWebview } from '@tauri-apps/api/webview';
-import { ratio, centsText, prettyTime, deltaText, safeStem, renderName, fileStem, safeFraction } from './core.js';
+import { ratio, prettyTime, safeStem, renderName, fileStem, safeFraction } from './core.js';
 import { bestReferenceEstimate, formatReferenceEstimate } from './reference-analysis.js';
 
 const $ = (id) => document.getElementById(id);
@@ -103,7 +103,6 @@ function folderOf(path) {
   const prefix = path.slice(0, i);
   return /^[A-Za-z]:$/.test(prefix) ? prefix + '\\' : (prefix || '/');
 }
-function formatCents(value) { return centsText(Number(value)); }
 function outputStem(t) { try { return t.customStem || renderName($('naming-template').value, t, t.cents); } catch (_) { return fileStem(t.path); } }
 function currentFraction() {
   const p = player();
@@ -113,7 +112,7 @@ function currentFraction() {
 function isPlaying() { return !player().paused; }
 
 function renderList() {
-  $('track-count').textContent = `${state.tracks.length} ${state.tracks.length === 1 ? 'TRACK' : 'TRACKS'}`;
+  $('track-count').textContent = `${state.tracks.length} ${state.tracks.length === 1 ? 'track' : 'tracks'}`;
   const list = $('track-list'); list.replaceChildren();
   if (!state.tracks.length) {
     const empty = document.createElement('div'); empty.className = 'empty-collection';
@@ -125,10 +124,11 @@ function renderList() {
     row.className = `track-row ${state.selected === i ? 'selected' : ''}`;
     row.tabIndex = 0; row.setAttribute('role', 'button');
     row.setAttribute('aria-label', `Select ${t.name}`);
+    row.setAttribute('aria-pressed', String(state.selected === i));
     const info = document.createElement('div'); info.style.minWidth = '0';
-    const title = document.createElement('div'); title.className = 'track-name'; title.textContent = t.name;
+    const title = document.createElement('div'); title.className = 'track-name'; title.textContent = t.name; title.title = t.name;
     const desc = document.createElement('div'); desc.className = 'track-desc';
-    desc.textContent = `${formatCents(t.cents)} · ${formatSeconds(t.duration)}`;
+    desc.textContent = formatSeconds(t.duration);
     info.append(title, desc);
     const pitch = document.createElement('input');
     pitch.className = 'row-pitch'; pitch.type = 'number'; pitch.step = '0.01'; pitch.min = '-1200'; pitch.max = '1200';
@@ -148,9 +148,15 @@ function renderList() {
 }
 function syncSelectedFields() {
   const t = selected();
+  document.querySelectorAll('[data-cents]').forEach(button => {
+    const active = t !== null && Number(button.dataset.cents) === t.cents;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
   if (!t) {
     $('pitch-input').value = '0'; $('export-name').value = ''; $('expected-label').textContent = '...';
-    $('filename-preview').textContent = '...'; $('wave-name-a').textContent = 'NO TRACK SELECTED'; return;
+    $('speed-label').textContent = '1.000000×'; $('reference-name').textContent = 'No reference attached';
+    $('filename-preview').textContent = '...'; $('wave-name-a').textContent = 'No track selected'; return;
   }
   $('pitch-input').value = String(t.cents);
   $('export-name').value = outputStem(t);
@@ -171,9 +177,9 @@ function clearAudio() {
   state.preview = null; state.playhead = 0; $('play-pause').disabled = true;
   $('duration-a').textContent = $('duration-b').textContent = '...';
   $('elapsed-a').textContent = $('elapsed-b').textContent = '0:00.000';
-  $('duration-difference').textContent = 'DURATION · ...';
+  $('duration-difference').textContent = 'Duration pending';
   updateLengthComparison();
-  $('wave-name-b').textContent = 'MATCHING TIMELINE';
+  $('wave-name-b').textContent = 'No preview';
   $('reference-analysis').textContent = 'Attach a reference to estimate its shift';
   refreshTransport(); renderWaveforms();
 }
@@ -216,8 +222,8 @@ async function loadPreview() {
   if (!t) { clearAudio(); renderState('Add a track to begin'); return; }
   if (state.mode === 'reference' && !t.reference) {
     clearAudio(); renderState('Choose a reference file for B');
-    $('wave-name-b').textContent = 'CHOOSE A REFERENCE FILE';
-    $('b-title').textContent = 'REFERENCE'; return;
+    $('wave-name-b').textContent = 'Choose a reference file';
+    $('b-title').textContent = 'Reference'; return;
   }
   const serial = ++previewRequest;
   const source = t.path; const cents = t.cents; const reference = state.mode === 'reference' ? t.reference : null;
@@ -236,7 +242,7 @@ async function loadPreview() {
     $('duration-b').textContent = prettyTime(result.bDuration);
     $('wave-name-a').textContent = t.name;
     $('wave-name-b').textContent = reference ? `${reference.split(/[\\/]/).pop()} · file ${prettyTime(result.referenceFileDuration)}` : 'Exact resample';
-    $('b-title').textContent = reference ? 'REFERENCE EXPORT' : 'PROCESSED';
+    $('b-title').textContent = reference ? 'Reference export' : 'Processed';
     if (reference) {
       const estimated = bestReferenceEstimate(
         result.referenceSignalA, result.referenceSignalB,
@@ -401,10 +407,10 @@ function buildWaveCache(id, peaks, rms, color, width, height, dpr, usableFractio
   const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
   const padding = 12, usable = Math.max(1, width - padding * 2);
   const activeWidth = Math.max(0, usable * usableFraction);
-  ctx.fillStyle = '#f5f4ee'; ctx.fillRect(padding, 0, usable, height);
-  ctx.fillStyle = '#e9eae5';
+  ctx.fillStyle = 'rgba(18, 20, 21, .20)'; ctx.fillRect(padding, 0, usable, height);
+  ctx.fillStyle = 'rgba(10, 12, 13, .26)';
   ctx.fillRect(padding + activeWidth, 0, usable - activeWidth, height);
-  ctx.strokeStyle = '#dde1da'; ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(230, 227, 216, .16)'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(padding, height / 2); ctx.lineTo(width - padding, height / 2); ctx.stroke();
   if (peaks?.length) {
     const bars = makeBars(peaks, rms, Math.max(20, Math.floor(activeWidth / 1.5)));
@@ -419,11 +425,13 @@ function buildWaveCache(id, peaks, rms, color, width, height, dpr, usableFractio
       ctx.fillRect(x, height / 2 - coreAmp, Math.max(.8, barStep * .58), coreAmp * 2);
     });
   }
-  const endX = padding + activeWidth;
-  ctx.strokeStyle = color.end; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(endX, 1); ctx.lineTo(endX, height - 1); ctx.stroke();
-  ctx.fillStyle = color.end;
-  ctx.fillRect(Math.max(padding, endX - 1.8), 1, 3.6, 4);
+  if (peaks?.length) {
+    const endX = padding + activeWidth;
+    ctx.strokeStyle = color.end; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(endX, 1); ctx.lineTo(endX, height - 1); ctx.stroke();
+    ctx.fillStyle = color.end;
+    ctx.fillRect(Math.max(padding, endX - 1.8), 1, 3.6, 4);
+  }
   waveCaches.set(id, { canvas, peaks, rms, width, height, dpr, usableFraction, mode: waveformMode });
   return canvas;
 }
@@ -454,22 +462,22 @@ function drawWave(id, peaks, rms, color, duration) {
   const endX = pad + usable * usableFraction;
   ctx.fillStyle = color.active;
   ctx.globalAlpha = .07; ctx.fillRect(pad, 0, Math.max(0, x - pad), canvas.height); ctx.globalAlpha = 1;
-  ctx.strokeStyle = '#47565a'; ctx.lineWidth = 1.5 * dpr;
+  ctx.strokeStyle = color.cursor; ctx.lineWidth = 1.5 * dpr;
   ctx.beginPath(); ctx.moveTo(x, 3 * dpr); ctx.lineTo(x, canvas.height - 3 * dpr); ctx.stroke();
-  ctx.beginPath(); ctx.arc(x, 4 * dpr, 3 * dpr, 0, Math.PI * 2); ctx.fillStyle = '#47565a'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, 4 * dpr, 3 * dpr, 0, Math.PI * 2); ctx.fillStyle = color.cursor; ctx.fill();
 }
 function renderWaveforms() {
   const d = waveDurations();
   drawWave('wave-a', state.preview?.originalPeaks, state.preview?.originalRms,
-    { base: '#64716e', ghost: '#b4bcb7', active: '#455d59', end: '#5b716d' }, d.A);
+    { base: '#c6cecb', ghost: 'rgba(184, 197, 195, .32)', active: '#e2e7e5', end: '#bac6c2', cursor: '#f1f6f3' }, d.A);
   drawWave('wave-b', state.preview?.bPeaks, state.preview?.bRms,
-    { base: '#6f7976', ghost: '#bbc4bd', active: '#3c5857', end: '#6b796f' }, d.B);
+    { base: '#e8c589', ghost: 'rgba(232, 197, 137, .30)', active: '#ffda9e', end: '#ffda9e', cursor: '#fff1d8' }, d.B);
 }
 function updateLengthComparison() {
   const panel = $('length-comparison');
   const d = waveDurations();
   panel.hidden = !state.preview;
-  if (!state.preview || !d.max) return;
+  if (!state.preview || !d.max) { $('timeline-ticks').replaceChildren(); return; }
   const diff = d.B - d.A;
   const percent = 100 * Math.abs(diff) / d.A;
   $('duration-difference').textContent = `B is ${Math.abs(diff).toFixed(3)}s ${diff < -.0005 ? 'shorter' : diff > .0005 ? 'longer' : 'different'} (${percent.toFixed(2)}%)`;
@@ -539,7 +547,7 @@ async function exportBatch() {
     $('progress-fill').style.width = `${Math.round(((i + 1) / n) * 100)}%`;
   }
   state.exporting = false;
-  $('export-button').innerHTML = 'Export collection <span>↗</span>';
+  $('export-button').innerHTML = 'Export collection';
   $('export-message').textContent = `${successes} exported · ${errors} failed${state.stopAfterCurrent ? ' · stopped' : ''}. Originals untouched.`;
   showMessage(`${successes} export(s) complete${errors ? `; ${errors} failed` : ''}.`);
 }
@@ -654,3 +662,4 @@ async function enableDragDrop() {
   } catch (error) { console.warn('Native drag-and-drop unavailable; Add tracks still works.', error); }
 }
 bindEvents(); renderList(); renderWaveforms(); void enableDragDrop();
+

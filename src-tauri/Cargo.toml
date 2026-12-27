@@ -1,6 +1,6 @@
 [package]
 name = "lutera_varispeed"
-version = "0.3.6"
+version = "0.4.0"
 edition = "2021"
 
 [lib]
@@ -17,3 +17,4 @@ tauri-plugin-updater = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 rfd = "0.15"
+

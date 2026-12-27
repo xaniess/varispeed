@@ -1,3 +1,13 @@
+# Changelog
+
+## 0.4.0
+
+- Rebuild the interface around xmvolta’s smoked acrylic material, silver edges, champagne illumination and shared local typography.
+- Integrate native window controls and a compact, uncropped illuminated doorway in the header.
+- Keep playback, imports and the collection visible while the listening studio and export controls scroll independently.
+- Refine real A/B waveforms, focus states, active selections, responsive layout and transport controls without changing audio processing.
+- Refresh the README with a centered brand masthead, visual previews, concise feature descriptions and install guidance.
+
 ## 0.3.6
 
 - Replace transport and volume Unicode symbols with consistent, accessible SVG controls.
@@ -6,8 +16,6 @@
 - Make the empty collection plus button open the same native file picker as Add Tracks.
 - Remove numerical section prefixes, retaining clear section headings.
 - Preserve the existing waveform, audio engine, resampling, and signed updater.
-
-# Changelog
 
 ## 0.3.5
 
@@ -33,3 +41,4 @@
 ## 0.3.3
 
 - Integrated A/B monitoring polish and signed GitHub release updates.
+

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const js = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
-const css = readFileSync(new URL('../src/polish.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
 
 test('the listening interface has a clearly labeled pan cue and A/B controls', () => {
   assert.match(html, /id="monitor-pan"/);
@@ -28,6 +28,7 @@ test('revised listening interface removes redundant version tags and em dashes',
   assert.doesNotMatch(html, /003\.1|№ 003\.1/);
   assert.ok(!html.includes(String.fromCharCode(0x2014)));
   assert.ok(!js.includes(String.fromCharCode(0x2014)));
-  assert.match(html, /polish\.css/);
+  assert.match(readFileSync(new URL('../src/main.js', import.meta.url), 'utf8'), /styles\.css/);
   assert.match(css, /prefers-reduced-motion/);
 });
+

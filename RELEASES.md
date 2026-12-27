@@ -36,11 +36,11 @@ or commit your private key anywhere, including issues, PRs, chat or source files
 4. Publish a stable version by pushing a matching version tag, for example:
 
    ```powershell
-   git tag v0.3.6
-   git push origin v0.3.6
+   git tag v0.4.0
+   git push origin v0.4.0
    ```
 
-   Do this **only when the three version files say `0.3.5`**, with the intended
+   Do this **only when the three version files say `0.4.0`**, with the intended
    release commit checked out. Tags are not automatically created for ordinary
    merges, so accidental developer builds won't be published as updates.
 
@@ -51,7 +51,7 @@ or commit your private key anywhere, including issues, PRs, chat or source files
 ## User experience
 
 - A **signed, installed** release checks GitHub Releases at startup and via
-  **Updates** in the hero. It never downloads or installs without a click.
+  **Updates** in the header. It never downloads or installs without a click.
 - When a newer stable version exists, it displays release notes, a progress bar,
   and a **Download & install** action. On Windows, the app closes during install.
 - Audio files, track names and metadata are processed locally and never uploaded
@@ -74,3 +74,4 @@ updater artifacts and the `latest.json` manifest.
 For now, the update URL references `xaniess/varispeed`. When you change your
 GitHub account name, check the updater endpoint and the release asset redirects
 before the next app release.
+
