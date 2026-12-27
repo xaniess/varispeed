@@ -17,7 +17,7 @@
 <p align="center"><sub>Windows 10/11 · 64-bit · Local audio processing · No account · No subscription</sub></p>
 
 <p align="center">
-  <img src="assets/varispeed-studio.webp" width="960" alt="varispeed smoked-glass studio with silver and amber waveforms, a track collection, and A/B listening controls">
+  <img src="assets/varispeed-studio.webp" width="960" alt="varispeed ivory-glass studio with muted silver and graphite-green waveforms, a track collection, and A/B listening controls">
 </p>
 <p align="center"><sub>Studio · v0.4.0 design preview · Simulated track data and browser material</sub></p>
 
@@ -47,7 +47,7 @@ Already installed an official release? Open **Updates** to check for signed upda
 
 Varispeed couples pitch and speed, like changing the playback rate of a record. Reference mode estimates the shift between two versions of the same recording; it is not a key detector or an independent pitch measurement. If aligned audio timing is inconclusive, a labeled duration-based estimate can be affected by silence or encoding padding.
 
-The v0.4.0 design preview shares the smoked-glass material and type system of [xmvolta](https://github.com/xaniess/xmvolta). Native Acrylic appearance depends on Windows and its transparency settings. Preview images show simulated data, not a native Windows capture. Check Releases for the latest published installer.
+The v0.4.0 design preview retains varispeed’s original ivory and champagne palette, with the glass treatment and type system of [xmvolta](https://github.com/xaniess/xmvolta). Native Acrylic appearance depends on Windows and its transparency settings. Preview images show simulated data, not a native Windows capture. Check Releases for the latest published installer.
 
 <details>
 <summary>For developers</summary>

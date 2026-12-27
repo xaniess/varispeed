@@ -2,7 +2,7 @@
 
 ## 0.4.0
 
-- Rebuild the interface around xmvolta’s smoked acrylic material, silver edges, champagne illumination and shared local typography.
+- Rebuild the interface with xmvolta’s optical glass treatment and shared local typography, preserving varispeed’s original ivory and champagne palette, cool silver edges and graphite controls.
 - Integrate native window controls and a compact, uncropped illuminated doorway in the header.
 - Keep playback, imports and the collection visible while the listening studio and export controls scroll independently.
 - Refine real A/B waveforms, focus states, active selections, responsive layout and transport controls without changing audio processing.

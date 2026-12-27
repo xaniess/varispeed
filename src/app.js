@@ -407,10 +407,10 @@ function buildWaveCache(id, peaks, rms, color, width, height, dpr, usableFractio
   const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
   const padding = 12, usable = Math.max(1, width - padding * 2);
   const activeWidth = Math.max(0, usable * usableFraction);
-  ctx.fillStyle = 'rgba(18, 20, 21, .20)'; ctx.fillRect(padding, 0, usable, height);
-  ctx.fillStyle = 'rgba(10, 12, 13, .26)';
+  ctx.fillStyle = '#f5f4ee'; ctx.fillRect(padding, 0, usable, height);
+  ctx.fillStyle = '#e9eae5';
   ctx.fillRect(padding + activeWidth, 0, usable - activeWidth, height);
-  ctx.strokeStyle = 'rgba(230, 227, 216, .16)'; ctx.lineWidth = 1;
+  ctx.strokeStyle = '#dde1da'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(padding, height / 2); ctx.lineTo(width - padding, height / 2); ctx.stroke();
   if (peaks?.length) {
     const bars = makeBars(peaks, rms, Math.max(20, Math.floor(activeWidth / 1.5)));
@@ -469,9 +469,9 @@ function drawWave(id, peaks, rms, color, duration) {
 function renderWaveforms() {
   const d = waveDurations();
   drawWave('wave-a', state.preview?.originalPeaks, state.preview?.originalRms,
-    { base: '#c6cecb', ghost: 'rgba(184, 197, 195, .32)', active: '#e2e7e5', end: '#bac6c2', cursor: '#f1f6f3' }, d.A);
+    { base: '#64716e', ghost: '#b4bcb7', active: '#455d59', end: '#5b716d', cursor: '#47565a' }, d.A);
   drawWave('wave-b', state.preview?.bPeaks, state.preview?.bRms,
-    { base: '#e8c589', ghost: 'rgba(232, 197, 137, .30)', active: '#ffda9e', end: '#ffda9e', cursor: '#fff1d8' }, d.B);
+    { base: '#455d59', ghost: '#aebbb3', active: '#3c5857', end: '#506260', cursor: '#3c5857' }, d.B);
 }
 function updateLengthComparison() {
   const panel = $('length-comparison');
